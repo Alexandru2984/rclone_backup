@@ -4,6 +4,7 @@ Public-facing informational website and privacy policy for the **Rclone VPS** Go
 
 - **Homepage:** `https://rclone.micutu.com/`
 - **Privacy Policy:** `https://rclone.micutu.com/privacy`
+- **Terms of Service:** `https://rclone.micutu.com/terms/`
 - **Authorized Domain:** `micutu.com`
 
 ---
@@ -35,9 +36,10 @@ rclone/
 ├── site/                                      # Static site source files
 │   ├── index.html                             # Homepage (Hero, About, Privacy & Security, Footer)
 │   ├── privacy.html                           # Full Privacy Policy with Limited Use disclosure
+│   ├── terms.html                             # Terms of Service (usage scope, disclaimers, liability)
 │   ├── 404.html                               # Minimal, hardened 404 error page
 │   ├── robots.txt                             # Crawler directives (allows all, links sitemap)
-│   ├── sitemap.xml                            # XML sitemap covering / and /privacy
+│   ├── sitemap.xml                            # XML sitemap covering /, /privacy, and /terms/
 │   ├── favicon.svg                            # Vector site icon
 │   └── assets/
 │       ├── style.css                          # Unified stylesheet (dark/light themes)
@@ -101,6 +103,12 @@ Edit `site/index.html` and run `./scripts/deploy.sh`. If modifying asset links, 
 3. Ensure the mandatory Google API Services Limited Use disclosure statement in Section 8 remains intact.
 4. Run `./scripts/deploy.sh`.
 
+### Updating the Terms of Service
+
+1. Edit `site/terms.html`.
+2. Update the `<time datetime="YYYY-MM-DD">` element in the "Last updated" section.
+3. Run `./scripts/deploy.sh`.
+
 ### Updating NGINX Configuration
 
 If updating `deploy/nginx/rclone.micutu.com` or `deploy/nginx/security-headers-rclone.conf`:
@@ -124,6 +132,10 @@ curl -sI https://rclone.micutu.com/ | grep -E 'HTTP/|content-type|content-securi
 
 # Verify privacy policy
 curl -sI https://rclone.micutu.com/privacy | grep -E 'HTTP/|content-type'
+
+# Verify terms of service and canonical redirect
+curl -sI https://rclone.micutu.com/terms/ | grep -E 'HTTP/|content-type'
+curl -sI https://rclone.micutu.com/terms | grep -E 'HTTP/|location'
 
 # Verify redirects and 404 handling
 curl -sI https://rclone.micutu.com/index.html | grep -E 'HTTP/|location'
@@ -175,6 +187,7 @@ The website is live and ready for Google OAuth submission. The following steps m
    - **User support email:** Choose your authorized email address.
    - **Application home page:** `https://rclone.micutu.com/`
    - **Application privacy policy link:** `https://rclone.micutu.com/privacy`
+   - **Application terms of service link:** `https://rclone.micutu.com/terms/`
 3. **Developer Contact Information:** Enter your contact email.
 4. **Scopes:** For personal rclone backups requiring full access, select `https://www.googleapis.com/auth/drive`.
 5. **Publishing Status / Verification:**

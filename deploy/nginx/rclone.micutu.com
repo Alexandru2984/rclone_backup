@@ -14,7 +14,7 @@
 # the web root can never be exposed by accident.
 #
 # Cache policy
-#   /, /privacy            no-cache (revalidate with ETag), no-transform
+#   /, /privacy, /terms/   no-cache (revalidate with ETag), no-transform
 #   /assets/*, favicon     1 week (bump ?v= in the HTML when they change)
 #   robots.txt, sitemap    1 hour
 
@@ -67,11 +67,19 @@ server {
         add_header Cache-Control "no-cache, no-transform" always;
         try_files /privacy.html =404;
     }
+    location = /terms/ {
+        include snippets/security-headers-rclone.conf;
+        add_header Cache-Control "no-cache, no-transform" always;
+        try_files /terms.html =404;
+    }
 
     # Canonical URLs only.
-    location = /index.html   { return 301 /; }
-    location = /privacy.html { return 301 /privacy; }
-    location = /privacy/     { return 301 /privacy; }
+    location = /index.html        { return 301 /; }
+    location = /privacy.html      { return 301 /privacy; }
+    location = /privacy/          { return 301 /privacy; }
+    location = /terms             { return 301 /terms/; }
+    location = /terms.html        { return 301 /terms/; }
+    location = /terms/index.html  { return 301 /terms/; }
 
     location = /404.html {
         internal;
