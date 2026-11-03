@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rclone.micutu.com/sitemap.xml
