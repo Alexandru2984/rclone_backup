@@ -49,7 +49,8 @@ server {
     error_page 404 /404.html;
     log_not_found off;
 
-    access_log /var/log/nginx/rclone.micutu.com.access.log;
+    access_log /var/log/nginx/rclone.micutu.com.access.log combined_private;
+    access_log /var/log/nginx/vhost-access.log vhost_extended;
     error_log  /var/log/nginx/rclone.micutu.com.error.log warn;
 
     gzip on;
